@@ -1,1 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Amazon Multi-Binding Scraper</title>
+  <style>
+    body { font-family: Arial, sans-serif; width: 340px; padding: 12px; margin: 0; background: #f8f9fa; color: #222; }
+    h3 { margin: 0 0 8px; font-size: 15px; }
+    label { font-size: 12px; font-weight: bold; display: block; margin-top: 8px; }
+    textarea, select, input { width: 100%; box-sizing: border-box; margin-top: 4px; padding: 6px; font-size: 12px; border: 1px solid #ccc; border-radius: 4px; }
+    textarea { height: 70px; resize: vertical; }
+    .row { display: flex; gap: 6px; margin-top: 8px; }
+    .row > button, .row > div { flex: 1; }
+    button { padding: 7px 6px; font-size: 11px; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; }
+    .btn-primary { background: #ff9900; color: #111; }
+    .btn-secondary { background: #e0e0e0; color: #222; }
+    .btn-danger { background: #d9534f; color: #fff; }
+    .btn-success { background: #28a745; color: #fff; }
+    .btn-info { background: #17a2b8; color: #fff; }
+    #statusBox { margin-top: 10px; padding: 8px; background: #fff; border: 1px solid #ddd; border-radius: 4px; font-size: 11px; min-height: 36px; word-break: break-word; }
+    .stats { font-size: 11px; margin-top: 6px; color: #555; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h3>Amazon Multi-Binding Scraper v1.9.0</h3>
 
+  <button id="scrapeBtn" class="btn-primary" style="width:100%;">Scrape Current Page</button>
+
+  <label for="rawCodes">Batch ISBNs / ASINs (one per line or comma-separated)</label>
+  <textarea id="rawCodes" placeholder="9780143424123&#10;9780062315007"></textarea>
+
+  <div class="row">
+    <div>
+      <label for="domainSelect">Domain</label>
+      <select id="domainSelect">
+        <option value="amazon.in">amazon.in</option>
+        <option value="amazon.com">amazon.com</option>
+      </select>
+    </div>
+    <div>
+      <label for="delayMs">Delay (ms)</label>
+      <input id="delayMs" type="number" value="4000" min="2000" step="500" />
+    </div>
+  </div>
+
+  <div class="row">
+    <button id="startBatchBtn" class="btn-success">Start Batch</button>
+    <button id="pauseBtn" class="btn-secondary">Pause</button>
+    <button id="resumeBtn" class="btn-secondary">Resume</button>
+    <button id="stopBtn" class="btn-danger">Stop</button>
+  </div>
+
+  <div class="row">
+    <button id="retryFailedBtn" class="btn-info">Retry Failed</button>
+    <button id="downloadBtn" class="btn-primary">Download CSV</button>
+    <button id="clearBtn" class="btn-danger">Clear</button>
+  </div>
+
+  <div id="statusBox">Ready</div>
+  <div class="stats" id="statsLine">Saved rows: 0 | Queue: 0 | Processed: 0/0 | Failed: 0</div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

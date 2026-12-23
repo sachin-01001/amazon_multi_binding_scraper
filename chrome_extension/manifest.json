@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "Amazon Multi-Binding Scraper",
+  "version": "1.9.0",
+  "description": "Batch-scrape ISBNs/ASINs on amazon.in or amazon.com with hardened Amazon.in/com selectors, render wait, deduplication, and CSV export.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "alarms",
+    "tabs"
+  ],
+  "host_permissions": [
+    "*://*.amazon.com/*",
+    "*://*.amazon.in/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Amazon Multi-Binding Scraper"
+  },
+  "commands": {
+    "trigger-scrape": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+E"
+      },
+      "description": "Scrape all bindings of current Amazon page"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  }
+}
